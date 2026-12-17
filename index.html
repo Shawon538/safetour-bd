@@ -696,8 +696,17 @@ button:active{transform:scale(.97)}
 
 
 <style id="cinematic-tour-upgrade">
-  /* ১. স্পটলাইট কার্সর গ্লো ও আল্ট্রা-ডিপ গ্লাসমরফিজম */
-  .glass-card {
+  
+/* সার্চ ড্রপডাউন যেন কার্ডের ভেতরে কেটে না যায় */
+  section:has(#searchDropdown) {
+    overflow: visible !important;
+    z-index: 40 !important;
+  }
+	
+	/* ১. স্পটলাইট কার্সর গ্লো ও আল্ট্রা-ডিপ গ্লাসমরফিজম */
+ 
+	
+	.glass-card {
     position: relative;
     background: linear-gradient(155deg, rgba(16, 28, 54, 0.72), rgba(6, 12, 28, 0.76)) !important;
     border: 1px solid rgba(148, 197, 255, 0.14) !important;
