@@ -693,6 +693,91 @@ button:active{transform:scale(.97)}
 .site-footer a{color:rgba(226,238,255,.7);transition:color .2s}.site-footer a:hover{color:var(--teal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
+
+
+<style id="cinematic-tour-upgrade">
+  /* ১. স্পটলাইট কার্সর গ্লো ও আল্ট্রা-ডিপ গ্লাসমরফিজম */
+  .glass-card {
+    position: relative;
+    background: linear-gradient(155deg, rgba(16, 28, 54, 0.72), rgba(6, 12, 28, 0.76)) !important;
+    border: 1px solid rgba(148, 197, 255, 0.14) !important;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    transition: transform 0.28s cubic-bezier(.16,1,.3,1), border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(94, 234, 212, 0.14), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: 1;
+  }
+  .glass-card:hover::after { opacity: 1; }
+
+  /* ২. সিনেমাটিক হিরো অরোরা ও প্যারালাক্স ডেপথ */
+  .hero {
+    background: linear-gradient(135deg, rgba(7, 16, 36, 0.82), rgba(5, 10, 24, 0.62)) !important;
+    border: 1px solid rgba(94, 234, 212, 0.22) !important;
+    box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.9), 0 0 80px -35px rgba(45, 212, 191, 0.35) !important;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: conic-gradient(from 120deg at 50% 50%, rgba(45,212,191,0.12), rgba(56,189,248,0.08), rgba(139,92,246,0.12), rgba(45,212,191,0.12));
+    filter: blur(55px);
+    animation: auroraSpin 18s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes auroraSpin { to { transform: rotate(360deg); } }
+
+  /* ৩. লাইভ ককপিট টেলিমেট্রি ব্যাজ ও গ্লোয়িং নাম্বার */
+  #currentTemp {
+    font-size: clamp(3.5rem, 6.5vw, 5.25rem) !important;
+    text-shadow: 0 0 38px rgba(56, 189, 248, 0.35);
+  }
+  .hero-stat {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: transform 0.25s cubic-bezier(.16,1,.3,1), border-color 0.25s ease;
+  }
+  .hero-stat:hover {
+    transform: translateY(-3px);
+    border-color: rgba(94, 234, 212, 0.45);
+  }
+  /* ৪. ফ্লোটিং সেকশন নেভিগেশন ডট (ডানপাশে) */
+  #journeyNav {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #journeyNav a {
+    width: 10px; height: 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(94,234,212,0.45);
+    transition: all 0.25s ease;
+  }
+  #journeyNav a:hover, #journeyNav a.active {
+    background: #5eead4;
+    transform: scale(1.45);
+    box-shadow: 0 0 12px rgba(94,234,212,0.85);
+  }
+  @media (max-width: 768px) { #journeyNav { display: none; } }
+</style>
+
+
+	
 </head>
 <body class="text-white antialiased">
   
