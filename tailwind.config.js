@@ -1,1 +1,0 @@
-module.exports={content:['./index.html','./app.js','./data.js'],theme:{extend:{fontFamily:{sans:['"Space Grotesk"','"Hind Siliguri"','sans-serif'],bangla:['"Hind Siliguri"','sans-serif']}}},plugins:[]}
