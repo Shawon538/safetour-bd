@@ -4,33 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="SafeTour BD - বাংলাদেশের ৬৪টি জেলা ও জনপ্রিয় পর্যটন কেন্দ্রগুলোর জন্য রিয়েল-টাইম আবহাওয়া ড্যাশবোর্ড ও নিরাপদ ভ্রমণ গাইড।" />
-  <title>SafeTour BD | Real-Time Weather & Safe Travel Advisor</title>
+  <title>SafeTour BD | Real-Time Weather &amp; Safe Travel Advisor</title>
+  <meta name="theme-color" content="#04070f" />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SafeTour BD — Live Weather &amp; Safe Travel Advisor" />
+  <meta property="og:description" content="৬৪ জেলা ও জনপ্রিয় পর্যটন কেন্দ্রের লাইভ আবহাওয়া, নিরাপত্তা সতর্কতা ও স্মার্ট প্যাকিং গাইড।" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SafeTour BD","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"bn","description":"Real-time weather dashboard and safe travel guide for 64 districts and top tourist destinations in Bangladesh."}</script>
 
   <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
-            bangla: ['"Hind Siliguri"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="css/tailwind.css" />
 
   <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <style>
     :root {
@@ -616,8 +612,14 @@
 	
 	
   </style>
+  <link rel="stylesheet" href="css/theme.css" />
 </head>
-<body class="text-white antialiased selection:bg-amber-400 selection:text-slate-900">
+<body class="text-white antialiased">
+  <div id="boot" aria-hidden="true"><div class="text-center">
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-teal-300 to-sky-500 flex items-center justify-center shadow-lg"><i class="fa-solid fa-compass text-slate-950 text-2xl spin-slow"></i></div>
+    <p class="mt-4 text-lg font-bold tracking-tight">SafeTour <span class="text-emerald-400">BD</span></p>
+    <div class="bar mx-auto"><i></i></div></div></div>
+  <noscript><p style="padding:1rem;text-align:center">SafeTour BD চালাতে JavaScript চালু করুন।</p></noscript>
 
 <!-- ১. পেজের একদম ওপরে Scroll Progress Bar (<body>-এর ঠিক পরে বসান) -->
   <div id="scrollProgressBar" class="no-print"></div>
@@ -705,6 +707,38 @@
 
   <!-- Main Container -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- HERO -->
+    <section class="hero no-print" aria-labelledby="heroTitle">
+      <div class="space-y-6 relative z-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/10 text-emerald-300 border border-emerald-400/30"><span class="live-status-dot"></span> লাইভ ডেটা · Open-Meteo</span>
+        <h2 id="heroTitle" class="font-bangla">যাওয়ার আগে জানুন, <span class="grad">গন্তব্য এখন কেমন।</span></h2>
+        <p class="hero-sub font-bangla">৬৪ জেলা ও জনপ্রিয় পর্যটন কেন্দ্রের রিয়েল-টাইম আবহাওয়া, ভ্রমণ নিরাপত্তা সতর্কতা, ফটোগ্রাফির সেরা সময় ও স্মার্ট প্যাকিং তালিকা এক জায়গায়।</p>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" id="heroSearchBtn" class="cta-primary"><i class="fa-solid fa-magnifying-glass"></i> গন্তব্য খুঁজুন</button>
+          <button type="button" id="heroCompareBtn" class="cta-ghost"><i class="fa-solid fa-scale-balanced"></i> দুটি গন্তব্য তুলনা করুন</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>৬৪</b><span>জেলা কভারেজ</span></div>
+          <div class="hero-stat"><b>৭ দিন</b><span>ফোরকাস্ট</span></div>
+          <div class="hero-stat"><b>AQI</b><span>বায়ুর মান</span></div>
+          <div class="hero-stat"><b>999</b><span>জাতীয় জরুরি সেবা</span></div>
+        </div>
+      </div>
+      <div class="radar relative z-10" role="img" aria-label="বাংলাদেশের প্রধান পর্যটন অঞ্চলের রাডার ভিউ">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".18"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/><stop offset="1" stop-color="#5eead4" stop-opacity=".55"/></linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#rg)"/>
+          <g fill="none" stroke="rgba(148,197,255,.22)"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="40"/><path d="M200 10V390M10 200H390" stroke-dasharray="3 6"/></g>
+          <g class="sweep"><path d="M200 200 L390 200 A190 190 0 0 0 355 90 Z" fill="url(#sw)"/><line x1="200" y1="200" x2="390" y2="200" stroke="#5eead4" stroke-width="1.5"/></g>
+          <g fill="#5eead4"><circle class="blip b1" cx="318" cy="292" r="5"/><circle class="blip b2" cx="312" cy="170" r="5"/><circle class="blip b3" cx="268" cy="96" r="5"/><circle class="blip b4" cx="132" cy="268" r="5"/></g>
+          <text x="296" y="318">Cox's Bazar</text><text x="262" y="158" text-anchor="start">Sajek</text><text x="236" y="84">Sylhet</text><text x="64" y="296">Sundarbans</text>
+        </svg>
+      </div>
+    </section>
 
     <!-- MODULE 1: Smart Location Search, Hotspots & Recent History -->
     <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 no-print relative z-30">
@@ -1195,9 +1229,13 @@
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-white/70 border-t border-white/10 mt-8 no-print">
-    <p>SafeTour BD — বাংলাদেশের ৬৪টি জেলা ও জনপ্রিয় পর্যটন কেন্দ্রের স্মার্ট আবহাওয়া ও নিরাপদ ভ্রমণ গাইড।</p>
-    <p class="mt-1 text-white/50">Powered by Open-Meteo Real-Time Weather API &amp; Client-Side Safety Engine</p>
+  <footer class="site-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mt-10 border-t border-white/10 text-sm no-print relative z-10">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div class="space-y-2"><p class="text-lg font-bold">SafeTour <span class="text-emerald-400">BD</span></p><p class="text-white/60 text-xs leading-relaxed font-bangla">বাংলাদেশের ৬৪টি জেলা ও জনপ্রিয় পর্যটন কেন্দ্রের স্মার্ট আবহাওয়া ও নিরাপদ ভ্রমণ গাইড।</p></div>
+      <div class="space-y-2 text-xs"><p class="font-semibold text-white/90">ফিচার</p><p><a href="#heroTitle">লাইভ আবহাওয়া</a></p><p><a href="#sosNetworkSection">SOS ও নেটওয়ার্ক গাইড</a></p><p><a href="#heroTitle">স্মার্ট প্যাকিং ও ফটোগ্রাফার্স গাইড</a></p></div>
+      <div class="space-y-2 text-xs"><p class="font-semibold text-white/90">তথ্যসূত্র ও সতর্কতা</p><p class="text-white/60 leading-relaxed font-bangla">আবহাওয়া ও বায়ুমান তথ্য <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="underline">Open-Meteo</a> থেকে। যাত্রার আগে স্থানীয় প্রশাসনের সতর্কবার্তা যাচাই করুন। জরুরি প্রয়োজনে ৯৯৯।</p></div>
+    </div>
+    <p class="mt-8 text-center text-white/40 text-xs">© 2026 SafeTour BD. All rights reserved.</p>
   </footer>
 
   <!-- MODULE 6B: Enhanced Two-City Comparison Modal -->
@@ -1290,7 +1328,16 @@
   <script src="data.js"></script>
   <script src="app.js"></script>
   
-  <!-- ২. কুইক ব্যাক-টু-টপ বাটন (</body>-এর ঠিক আগে বসান) -->
+  <!-- ২. কুইক ব্যাক-টু-টপ বাটন (<script>
+  (function(){
+    var b=document.getElementById('boot');function hide(){b&&b.classList.add('done')}
+    window.addEventListener('load',function(){setTimeout(hide,900)});setTimeout(hide,3000);
+    var s=document.getElementById('heroSearchBtn'),c=document.getElementById('heroCompareBtn');
+    s&&s.addEventListener('click',function(){var i=document.getElementById('searchInput');i.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){i.focus()},400)});
+    c&&c.addEventListener('click',function(){var o=document.getElementById('openCompareModalBtn');o&&o.click()});
+  })();
+</script>
+</body>-এর ঠিক আগে বসান) -->
   <button id="backToTopBtn" type="button" title="ওপরে ফিরে যান" aria-label="ওপরে ফিরে যান" class="no-print">
     <i class="fa-solid fa-rocket text-base"></i>
   </button>
