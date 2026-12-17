@@ -1518,19 +1518,64 @@ button:active{transform:scale(.97)}
   <script src="data.js"></script>
   <script src="app.js"></script>
   
-  <!-- ২. কুইক ব্যাক-টু-টপ বাটন (<script>
-  (function(){
-    var b=document.getElementById('boot');function hide(){b&&b.classList.add('done')}
-    window.addEventListener('load',function(){setTimeout(hide,900)});setTimeout(hide,3000);
-    var s=document.getElementById('heroSearchBtn'),c=document.getElementById('heroCompareBtn');
-    s&&s.addEventListener('click',function(){var i=document.getElementById('searchInput');i.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){i.focus()},400)});
-    c&&c.addEventListener('click',function(){var o=document.getElementById('openCompareModalBtn');o&&o.click()});
+ <!-- Floating Journey Waypoint Dots -->
+<nav id="journeyNav" class="no-print" aria-label="Journey sections">
+  <a href="#heroTitle" title="শুরু"></a>
+  <a href="#searchInput" title="গন্তব্য খুঁজুন"></a>
+  <a href="#dashboardContent" title="লাইভ আবহাওয়া"></a>
+  <a href="#sosNetworkSection" title="SOS ও নেটওয়ার্ক"></a>
+</nav>
+
+<button id="backToTopBtn" type="button" title="ওপরে ফিরে যান" aria-label="ওপরে ফিরে যান" class="no-print">
+  <i class="fa-solid fa-rocket text-base"></i>
+</button>
+
+<script>
+  (function () {
+    // ১. হিরো বাটনগুলো ঠিক করা (আগে কমেন্টের ভেতরে আটকে ছিল)
+    const heroSearchBtn = document.getElementById("heroSearchBtn");
+    const heroCompareBtn = document.getElementById("heroCompareBtn");
+    if (heroSearchBtn) {
+      heroSearchBtn.addEventListener("click", () => {
+        const input = document.getElementById("searchInput");
+        if (input) {
+          input.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => input.focus(), 420);
+        }
+      });
+    }
+    if (heroCompareBtn) {
+      heroCompareBtn.addEventListener("click", () => {
+        const openBtn = document.getElementById("openCompareModalBtn");
+        if (openBtn) openBtn.click();
+      });
+    }
+
+    // ২. প্রতিটি Glass Card-এ Cursor-Follow Spotlight Glow
+    document.querySelectorAll(".glass-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // ৩. হিরো রাডারে হালকা 3D Parallax Depth
+    const hero = document.querySelector(".hero");
+    const radar = document.querySelector(".hero .radar");
+    if (hero && radar) {
+      hero.addEventListener("mousemove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        radar.style.transform = `translate3d(${x * 18}px, ${y * 14}px, 0) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      hero.addEventListener("mouseleave", () => {
+        radar.style.transform = "translate3d(0,0,0)";
+      });
+    }
   })();
 </script>
-</body>-এর ঠিক আগে বসান) -->
-  <button id="backToTopBtn" type="button" title="ওপরে ফিরে যান" aria-label="ওপরে ফিরে যান" class="no-print">
-    <i class="fa-solid fa-rocket text-base"></i>
-  </button>
   
 </body>
 </html>
