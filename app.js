@@ -3458,13 +3458,13 @@ function injectCardMicroAnimations() {
   }
 
   function runTelemetryCounters() {
-    const tempEl = document.getElementById("heroTemp");
+    const tempEl = document.getElementById("currentTemp");
     if (tempEl) parseAndAnimateElement(tempEl, "°", 700);
 
     const aqiEl = document.getElementById("aqiValue");
     if (aqiEl) parseAndAnimateElement(aqiEl, "", 750);
 
-    const scoreEl = document.getElementById("travelScoreValue");
+    const scoreEl = document.getElementById("travelScoreNumber");
     if (scoreEl) {
       const hasSlash = (scoreEl.textContent || "").includes("/");
       parseAndAnimateElement(scoreEl, hasSlash ? "" : "", 800);
