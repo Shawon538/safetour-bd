@@ -31,7 +31,7 @@
 
 **SafeTour BD** goes beyond standard weather apps by combining **real-time meteorological data** with a **Cinematic Living Atmosphere Canvas**, a **Hybrid Bio-Acoustic Nature Audio Engine**, and a **Spatial HUD / Cyber-Glass UI**. Whether you are planning a trip to Sajek Valley, Cox's Bazar, Sundarbans, Sreemangal, Bandarban, or Tanguar Haor, SafeTour BD adapts its visuals, ambient soundscape, and travel advice to match your destination.
 
-- **Live URL:** [https://YOUR-VERCEL-LINK.vercel.app](https://safetour-bd.vercel.app)
+- **Live URL:** [https://safetour-bd.vercel.app](https://safetour-bd.vercel.app)
 - **Target Audience:** Travelers, photographers, trekkers, and tour planners exploring Bangladesh.
 
 ---
