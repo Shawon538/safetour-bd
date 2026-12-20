@@ -140,5 +140,5 @@ Contributions, feature suggestions, and bug reports are welcome! Feel free to op
 ---
 
 <div align="center">
-  Made by **Shawon** with ❤️ for travelers exploring Bangladesh 🇧🇩
+  Made by ## Shawon ## with ❤️ for travelers exploring Bangladesh 🇧🇩
 </div>
